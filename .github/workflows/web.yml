@@ -59,7 +59,7 @@ jobs:
           exec(open('/tmp/stubs.py').read())
           from homr.main import download_weights
           download_weights(False, False, False)
-          "
+          " > init.log 2>&1 || { tail -15 init.log | tr '\n' '|' | sed 's/^/::error title=Modeliai::/'; echo; exit 1; }
           find engine/homr -name "*.onnx" | xargs ls -la
 
       - name: JavaScript bibliotekos

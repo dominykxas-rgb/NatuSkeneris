@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HOMR_NEW: 2e6967bc1946b84d1ea9cbe80c4b84e817a1b9b7
+  HOMR_NEW: e7195088105cc9329acf62d7ef5d226953dc1f95
 
 jobs:
   run:
@@ -26,7 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         version: [old, new]
-        variant: [raw, prep, clahe, shading]
+        variant: [raw]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,7 +39,7 @@ jobs:
         run: |
           if [ "${{ matrix.version }}" = old ]; then c=$(tr -d '[:space:]' < homr-version.txt); else c=$HOMR_NEW; fi
           git clone -q https://github.com/liebharc/homr work/homr && git -C work/homr checkout -q "$c"
-          (cd work/homr && PYTHONPATH=. python -m homr.main --init --no-title)
+          (cd work/homr && PYTHONPATH=. python -m homr.main --init --no-title) > init.log 2>&1 || { tail -15 init.log | tr '\n' '|' | sed 's/^/::error title=Modeliai ${{ matrix.version }}::/'; echo; exit 1; }
       - name: Natų nuotraukos
         run: git clone -q --depth 1 https://github.com/liebharc/sheet-music-photos work/smp
       - name: Atpažinimas
@@ -72,8 +72,7 @@ jobs:
       - name: Įvertinimas
         run: |
           ls out
-          python bench/score.py --scorer work/homr --json out/visi.json --title "Visi variantai" out/run-*
-          python bench/score.py --scorer work/homr --json out/naujas.json --title "Naujas homr: paruošimo variantai" out/run-new-*
+          python bench/score.py --scorer work/homr --json out/visi.json --title "Dabartinis (old) vs naujausias (new) homr" out/run-*
       - uses: actions/upload-artifact@v4
         with:
           name: rezultatai
