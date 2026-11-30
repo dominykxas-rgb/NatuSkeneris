@@ -32,7 +32,7 @@ async function testResult(name) {
   await page.selectOption("#instrument", "violin");
   await page.waitForFunction(() => window.penkline.xml.includes("strings.violin"), null, { timeout: 10e3 }).catch(() => {});
   const violin = await page.evaluate(async () => (await (await fetch(document.getElementById("download").href)).text()));
-  check(violin.includes("<part-name>Smuikas</part-name>") && violin.includes("strings.violin") &&
+  check(violin.includes("<part-name>Violin</part-name>") && violin.includes("strings.violin") &&
     (violin.match(/<note[ >]/g) || []).length === (plain.match(/<note[ >]/g) || []).length,
     "Instrumentas", "smuikas įrašytas, natų skaičius nepakito");
   await page.selectOption("#instrument", "");

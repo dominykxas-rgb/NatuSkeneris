@@ -1,36 +1,37 @@
 // Penklinė: instrumento pasirinkimas. Instrumentas įrašomas į MusicXML, kad MuseScore ir
 // Sibelius iškart parodytų tinkamą instrumentą ir grotų jo garsu.
 //
+// name: rodoma sąraše; file: įrašoma į failą (angliškai, kaip MuseScore ir Sibelius sąrašuose);
 // sound: MusicXML instrument-sound reikšmė; program: General MIDI programa (1–128);
 // transpose: transponuojantiems instrumentams (natos lieka kaip lape, skamba teisingai).
 
 export const INSTRUMENTS = [
-  { id: "piano", name: "Fortepijonas", sound: "keyboard.piano", program: 1 },
-  { id: "organ", name: "Vargonai", sound: "keyboard.organ.pipe", program: 20 },
-  { id: "accordion", name: "Akordeonas", sound: "keyboard.accordion", program: 22 },
-  { id: "violin", name: "Smuikas", sound: "strings.violin", program: 41 },
-  { id: "viola", name: "Altas", sound: "strings.viola", program: 42 },
-  { id: "cello", name: "Violončelė", sound: "strings.cello", program: 43 },
-  { id: "contrabass", name: "Kontrabosas", sound: "strings.contrabass", program: 44,
+  { id: "piano", name: "Fortepijonas", file: "Piano", sound: "keyboard.piano", program: 1 },
+  { id: "organ", name: "Vargonai", file: "Organ", sound: "keyboard.organ.pipe", program: 20 },
+  { id: "accordion", name: "Akordeonas", file: "Accordion", sound: "keyboard.accordion", program: 22 },
+  { id: "violin", name: "Smuikas", file: "Violin", sound: "strings.violin", program: 41 },
+  { id: "viola", name: "Altas", file: "Viola", sound: "strings.viola", program: 42 },
+  { id: "cello", name: "Violončelė", file: "Violoncello", sound: "strings.cello", program: 43 },
+  { id: "contrabass", name: "Kontrabosas", file: "Contrabass", sound: "strings.contrabass", program: 44,
     transpose: { diatonic: 0, chromatic: 0, octave: -1 } },
-  { id: "guitar", name: "Gitara", sound: "pluck.guitar", program: 25,
+  { id: "guitar", name: "Gitara", file: "Guitar", sound: "pluck.guitar", program: 25,
     transpose: { diatonic: 0, chromatic: 0, octave: -1 } },
-  { id: "flute", name: "Fleita", sound: "wind.flutes.flute", program: 74 },
-  { id: "recorder", name: "Blokfleita", sound: "wind.flutes.recorder", program: 75 },
-  { id: "oboe", name: "Obojus", sound: "wind.reed.oboe", program: 69 },
-  { id: "clarinet", name: "Klarnetas (B♭)", sound: "wind.reed.clarinet", program: 72,
+  { id: "flute", name: "Fleita", file: "Flute", sound: "wind.flutes.flute", program: 74 },
+  { id: "recorder", name: "Blokfleita", file: "Recorder", sound: "wind.flutes.recorder", program: 75 },
+  { id: "oboe", name: "Obojus", file: "Oboe", sound: "wind.reed.oboe", program: 69 },
+  { id: "clarinet", name: "Klarnetas (B♭)", file: "Clarinet in B♭", sound: "wind.reed.clarinet", program: 72,
     transpose: { diatonic: -1, chromatic: -2 } },
-  { id: "bassoon", name: "Fagotas", sound: "wind.reed.bassoon", program: 71 },
-  { id: "alto-sax", name: "Altinis saksofonas (E♭)", sound: "wind.reed.saxophone.alto", program: 66,
+  { id: "bassoon", name: "Fagotas", file: "Bassoon", sound: "wind.reed.bassoon", program: 71 },
+  { id: "alto-sax", name: "Altinis saksofonas (E♭)", file: "Alto Saxophone", sound: "wind.reed.saxophone.alto", program: 66,
     transpose: { diatonic: -5, chromatic: -9 } },
-  { id: "tenor-sax", name: "Tenorinis saksofonas (B♭)", sound: "wind.reed.saxophone.tenor", program: 67,
+  { id: "tenor-sax", name: "Tenorinis saksofonas (B♭)", file: "Tenor Saxophone", sound: "wind.reed.saxophone.tenor", program: 67,
     transpose: { diatonic: -1, chromatic: -2, octave: -1 } },
-  { id: "trumpet", name: "Trimitas (B♭)", sound: "brass.trumpet", program: 57,
+  { id: "trumpet", name: "Trimitas (B♭)", file: "Trumpet in B♭", sound: "brass.trumpet", program: 57,
     transpose: { diatonic: -1, chromatic: -2 } },
-  { id: "horn", name: "Valtorna (F)", sound: "brass.french-horn", program: 61,
+  { id: "horn", name: "Valtorna (F)", file: "Horn in F", sound: "brass.french-horn", program: 61,
     transpose: { diatonic: -4, chromatic: -7 } },
-  { id: "trombone", name: "Trombonas", sound: "brass.trombone", program: 58 },
-  { id: "voice", name: "Balsas", sound: "voice.vocals", program: 54 },
+  { id: "trombone", name: "Trombonas", file: "Trombone", sound: "brass.trombone", program: 58 },
+  { id: "voice", name: "Balsas", file: "Voice", sound: "voice.vocals", program: 54 },
 ];
 
 const kid = (el, tag) => Array.from(el.children).find((c) => c.tagName === tag) || null;
@@ -53,12 +54,12 @@ export function applyInstrument(xml, id) {
 
   for (const sp of doc.querySelectorAll("part-list > score-part")) {
     const pid = sp.getAttribute("id");
-    ensure(doc, sp, "part-name", sp.firstElementChild).textContent = inst.name;
+    ensure(doc, sp, "part-name", sp.firstElementChild).textContent = inst.file;
     for (const tag of ["part-name-display", "part-abbreviation", "part-abbreviation-display"]) kid(sp, tag)?.remove();
 
     const si = ensure(doc, sp, "score-instrument");
     if (!si.getAttribute("id")) si.setAttribute("id", `${pid}-I1`);
-    ensure(doc, si, "instrument-name", si.firstElementChild).textContent = inst.name;
+    ensure(doc, si, "instrument-name", si.firstElementChild).textContent = inst.file;
     ensure(doc, si, "instrument-sound").textContent = inst.sound;
 
     const mi = ensure(doc, sp, "midi-instrument");
