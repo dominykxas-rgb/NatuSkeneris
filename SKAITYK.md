@@ -38,7 +38,7 @@ nuorodą darbalaukyje.
 
 Tikslumas matuojamas su tikromis spausdintų natų telefono nuotraukomis
 ([sheet-music-photos](https://github.com/liebharc/sheet-music-photos)), žr. `bench/`.
-Naudojama homr versija telefono nuotraukose daro apie 5 % natų ir pauzių klaidų (OMR-NED).
+Naudojama homr versija telefono nuotraukose daro apie 3 % natų ir pauzių klaidų (OMR-NED).
 
 ## Licencijos
 
