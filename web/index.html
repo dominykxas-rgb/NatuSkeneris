@@ -72,6 +72,37 @@
   </section>
 </main>
 
+<script>
+// Paprastas (senoms naršyklėms suprantamas) patikrinimas prieš įkeliant programą.
+// Atpažinimui naršyklėje reikia JavaScript Promise Integration (Chrome / Edge 137+).
+(function () {
+  if (/[#&]t=/.test(location.hash)) return; // Windows programa: atpažįsta kompiuteris
+  var reason = "";
+  try {
+    new Function("var a = null; a ??= 1; return a?.toString();");
+  } catch (e) { reason = "syntax"; }
+  if (!reason && !("noModule" in document.createElement("script"))) reason = "modules";
+  if (!reason && (typeof WebAssembly !== "object" || typeof WebAssembly.Suspending !== "function")) reason = "jspi";
+  if (!reason) return;
+  window.PENKLINE_UNSUPPORTED = reason;
+  var m = navigator.userAgent.match(/(Chrome|Firefox|Version)\/(\d+)/);
+  var ver = m ? (m[1] === "Version" ? "Safari " : m[1] + " ") + m[2] : "nežinoma";
+  var android = (navigator.userAgent.match(/Android (\d+(\.\d+)?)/) || [])[1];
+  var main = document.querySelector("main");
+  for (var i = 0; i < main.children.length; i++) main.children[i].style.display = "none";
+  main.insertAdjacentHTML("afterbegin",
+    '<div class="oldbrowser"><h2>Ši naršyklė per sena</h2>' +
+    "<p>Penklinė natas atpažįsta pačiame įrenginyje, o tam reikia naujos naršyklės: " +
+    "Chrome, Edge arba Samsung Internet (Chrome 137 ar naujesnės).</p>" +
+    "<p>Atnaujink naršyklę per Google Play ir atidaryk šį puslapį dar kartą. Jei naršyklė " +
+    "neatsinaujina, šio įrenginio sistema per sena &ndash; naudok telefoną arba kompiuterį.</p>" +
+    '<p class="muted">Dabartinė naršyklė: ' + ver + (android ? ", Android " + android : "") + "</p></div>");
+  var prep = document.getElementById("prep");
+  if (prep) prep.style.display = "none";
+  var folder = document.getElementById("openFolder");
+  if (folder) folder.style.display = "none";
+})();
+</script>
 <script type="module" src="app.js"></script>
 <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/focus-visible@5,npm/html-midi-player@1.5.0" defer></script>
 </body>

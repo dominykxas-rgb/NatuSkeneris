@@ -405,7 +405,8 @@ $("reveal").onclick = () => post(`/api/job/${desktopBackend.jobId}/reveal`).catc
 // ---------------------------------------------------------------- pradžia
 
 render();
-backend.start();
+// Per senoje naršyklėje index.html jau parodė pranešimą, todėl modelių nesiunčiam
+if (!window.PENKLINE_UNSUPPORTED) backend.start();
 if (!DESKTOP && "serviceWorker" in navigator && window.isSecureContext) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }

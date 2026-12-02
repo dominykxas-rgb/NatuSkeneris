@@ -71,7 +71,7 @@
 
   /* Eiga: penklinės linijos nusidažo iš kairės */
   .staff.progress::after {
-    content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%);
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--p, 0%);
     border-radius: 6px 0 0 6px; pointer-events: none;
     background: repeating-linear-gradient(to bottom,
         transparent 0, transparent 30px, var(--accent) 30px, var(--accent) 32px)
@@ -83,7 +83,7 @@
   .staff.progress { overflow: hidden; }
 
   .empty {
-    position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: grid; place-content: center; justify-items: center;
     gap: 14px; text-align: center; padding: 24px;
   }
   .empty p {
@@ -233,3 +233,9 @@ midi-player::part(loading-overlay) { background: var(--surface); color: var(--so
   border-radius: 6px; padding: 6px 8px; min-width: 200px;
 }
 .instrument-row select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Per sena naršyklė */
+.oldbrowser { max-width: 60ch; padding: 32px; background: var(--surface); border-radius: 6px; line-height: 1.55; }
+.oldbrowser h2 { margin: 0 0 10px; font-size: 22px; }
+.oldbrowser p { margin: 0 0 12px; }
+.oldbrowser .muted { color: var(--soft); font-size: 13px; }
